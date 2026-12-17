@@ -8,3 +8,4 @@ htmlcov/
 mlruns/
 outputs/
 multirun/
+mlflow.db

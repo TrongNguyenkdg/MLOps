@@ -29,5 +29,5 @@ train:
   fine_tune_layers: 0            # top N MobileNetV2 layers to unfreeze; 0 keeps the backbone frozen
 
 mlflow:
-  tracking_uri: file:./mlruns
+  tracking_uri: sqlite:///mlflow.db
   experiment: flower-classifier

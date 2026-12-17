@@ -42,7 +42,7 @@ docker run -p 8000:8000 flower-classifier
 - `src/flower_classifier/flower_model.py`: build, train, tune, evaluate and save the model
 - `src/flower_classifier/flower_web.py`: FastAPI upload app
 - `tests/`: pytest suite
-=======
+
 # MLOps
 
 

@@ -1,0 +1,17 @@
+name: Deploy to Cloud Run
+on: workflow_dispatch
+jobs:
+  Deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_CREDENTIALS }}
+      - name: Deploy container from Docker Hub
+        uses: google-github-actions/deploy-cloudrun@v2
+        with:
+          service: flower-classifier
+          image: docker.io/trongbinhnguyen/flower-classifier:latest
+          region: europe-west1
+          flags: --port=8000 --memory=4Gi --cpu=2 --allow-unauthenticated

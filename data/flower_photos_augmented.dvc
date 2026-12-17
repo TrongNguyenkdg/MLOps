@@ -1,0 +1,6 @@
+outs:
+- md5: c06c660fcefbe7f2bafdef1c784a5c03.dir
+  size: 296493788
+  nfiles: 16510
+  hash: md5
+  path: flower_photos_augmented

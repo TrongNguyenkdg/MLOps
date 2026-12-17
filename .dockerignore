@@ -1,0 +1,13 @@
+.git/
+.github/
+venv/
+.venv/
+data/
+mlruns/
+outputs/
+multirun/
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+__pycache__/

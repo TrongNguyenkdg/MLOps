@@ -1,0 +1,68 @@
+Metadata-Version: 2.4
+Name: flower-classifier
+Version: 0.1.0
+Summary: MLOps flower classifier: MobileNetV2 transfer learning with a FastAPI upload app
+License-Expression: MIT
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: tensorflow>=2.15
+Requires-Dist: opencv-python-headless>=4.8
+Requires-Dist: numpy>=1.24
+Requires-Dist: hydra-core>=1.3
+Requires-Dist: mlflow>=2.10
+Requires-Dist: matplotlib>=3.8
+Requires-Dist: fastapi>=0.110
+Requires-Dist: uvicorn>=0.29
+Requires-Dist: python-multipart>=0.0.9
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: pytest-cov>=5; extra == "dev"
+Requires-Dist: httpx>=0.27; extra == "dev"
+Requires-Dist: ruff>=0.5; extra == "dev"
+Dynamic: license-file
+
+# Flower Classifier
+
+A MobileNetV2 transfer-learning classifier for the TensorFlow flower photos dataset (5 classes), with a FastAPI app that predicts the type of flower in an uploaded photo.
+
+## Setup
+
+```bash
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -e ".[dev]"
+```
+
+## Pipeline
+
+```bash
+python -m flower_classifier.flower_data          # download, split, augment -> data/
+python -m flower_classifier.flower_model         # train one run, logged to MLflow
+python -m flower_classifier.flower_model --multirun train.learning_rate=0.001,0.0001 model.dense_units=256,512
+mlflow ui                                        # compare runs at http://localhost:5000
+```
+
+Copy the chosen run's `flower_model.keras`, `class_names.json` and `config.yaml` from its `outputs/` or `multirun/` folder into `models/`.
+
+## Web app
+
+```bash
+uvicorn flower_classifier.flower_web:app --reload    # http://localhost:8000
+pytest                                               # tests, with coverage
+```
+
+## Docker
+
+```bash
+docker build -t flower-classifier .
+docker run -p 8000:8000 flower-classifier
+```
+
+## Layout
+
+- `conf/config.yaml`: all data, model, training and tracking settings (Hydra)
+- `src/flower_classifier/flower_data.py`: download, split, augment and load the dataset
+- `src/flower_classifier/flower_model.py`: build, train, tune, evaluate and save the model
+- `src/flower_classifier/flower_web.py`: FastAPI upload app
+- `tests/`: pytest suite

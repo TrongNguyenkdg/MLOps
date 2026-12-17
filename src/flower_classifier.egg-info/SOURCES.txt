@@ -1,0 +1,16 @@
+LICENSE
+README.md
+pyproject.toml
+src/flower_classifier/__init__.py
+src/flower_classifier/__main__.py
+src/flower_classifier/flower_data.py
+src/flower_classifier/flower_model.py
+src/flower_classifier/flower_web.py
+src/flower_classifier.egg-info/PKG-INFO
+src/flower_classifier.egg-info/SOURCES.txt
+src/flower_classifier.egg-info/dependency_links.txt
+src/flower_classifier.egg-info/requires.txt
+src/flower_classifier.egg-info/top_level.txt
+tests/test_flower_data.py
+tests/test_flower_model.py
+tests/test_flower_web.py

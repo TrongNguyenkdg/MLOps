@@ -1,0 +1,33 @@
+# Single source of truth for data, model, training, tracking and output settings.
+# Override any value on the command line, e.g. `train.learning_rate=1e-4`.
+hydra:
+  job:
+    chdir: false                 # keep relative paths relative to the project root
+  run:
+    dir: outputs/${now:%Y-%m-%d_%H-%M-%S}
+
+data:
+  root: data                     # DVC-tracked folder holding the split dataset
+  height: 180
+  width: 180
+  load_margin: 20                # images are loaded this many pixels larger so the random crop has room
+  batch_size: 32
+  copies_per_image: 5            # augmented copies made from each training photo
+  rotation: 0.2                  # random rotation factor for augmentation
+  seed: 123
+  split:                         # fractions of the ORIGINAL photos per class
+    train: 0.7
+    val: 0.2
+    test: 0.1
+
+model:
+  dense_units: 512
+
+train:
+  epochs: 10
+  learning_rate: 0.001
+  fine_tune_layers: 0            # top N MobileNetV2 layers to unfreeze; 0 keeps the backbone frozen
+
+mlflow:
+  tracking_uri: file:./mlruns
+  experiment: flower-classifier
